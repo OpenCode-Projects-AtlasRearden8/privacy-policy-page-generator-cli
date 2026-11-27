@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "privacy-policy-generator"
+version = "1.0.0"
+description = "Offline, plain-English privacy policy generator for static sites and author businesses"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Asdale Dynamics, LLC" }]
+keywords = ["privacy-policy", "static-site", "author", "offline", "cli"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Environment :: Console",
+    "Topic :: Utilities",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+privacy-policy-generator = "privacy_policy_generator.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["privacy_policy_generator*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

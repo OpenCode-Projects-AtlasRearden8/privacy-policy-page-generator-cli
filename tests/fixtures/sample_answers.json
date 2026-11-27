@@ -1,0 +1,37 @@
+{
+  "site_name": "Maple & Circuit",
+  "site_url": "https://mapleandcircuit.com",
+  "owner_name": "Jordan Maple",
+  "entity_type": "llc",
+  "entity_name": "Maple & Circuit, LLC",
+  "contact_email": "privacy@mapleandcircuit.com",
+  "jurisdiction": "Indiana, USA",
+  "effective_date": "2026-11-27",
+  "data_collected": [
+    "newsletter_email",
+    "contact_form",
+    "server_logs",
+    "analytics",
+    "purchases",
+    "affiliate"
+  ],
+  "services": [
+    "github_pages",
+    "buttondown",
+    "gumroad",
+    "plausible",
+    "amazon_associates"
+  ],
+  "sells_products": true,
+  "product_types": [
+    "ebook",
+    "template"
+  ],
+  "children": false,
+  "retention_notes": "Newsletter records are deleted within 30 days of an unsubscribe request.",
+  "rights_regions": [
+    "gdpr",
+    "ccpa"
+  ],
+  "custom_notes": "If you buy through an affiliate link, the seller may pay us a small commission at no extra cost to you."
+}
