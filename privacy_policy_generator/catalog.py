@@ -165,6 +165,8 @@ SERVICES = {
     },
 }
 
+PAYMENT_SERVICES = {"gumroad", "stripe", "payhip", "lemon_squeezy"}
+
 PRODUCT_TYPES = {
     "ebook": "ebooks",
     "paperback": "print books",

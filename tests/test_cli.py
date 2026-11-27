@@ -71,3 +71,16 @@ def test_cli_outputs_are_offline(tmp_path):
     page = (out / "privacy-policy.html").read_text(encoding="utf-8")
     assert "<script" not in page
     assert "<link" not in page
+
+def test_cli_makes_no_network_connections(tmp_path, monkeypatch):
+    import socket
+
+    def blocked(*args, **kwargs):
+        raise AssertionError("the generator attempted a network connection")
+
+    monkeypatch.setattr(socket, "socket", blocked)
+    monkeypatch.setattr(socket, "create_connection", blocked)
+    monkeypatch.setattr(socket, "getaddrinfo", blocked)
+    out = tmp_path / "out"
+    assert main(["--config", str(FIXTURE), "--out-dir", str(out)]) == 0
+    assert (out / "privacy-policy.html").is_file()

@@ -1,3 +1,16 @@
+import pytest
+
+from privacy_policy_generator.answers import (
+    ENTITY_TYPES,
+    normalize_answers,
+    validate_answers,
+)
+from privacy_policy_generator.catalog import (
+    DATA_TYPES,
+    PRODUCT_TYPES,
+    RIGHTS_REGIONS,
+    SERVICES,
+)
 from privacy_policy_generator.policy import (
     build_policy,
     render_html,
@@ -127,3 +140,95 @@ def test_operator_sentence_for_individual():
     )
     markdown = render_markdown(build_policy(answers))
     assert "Small Notes is run by Sam Reed." in markdown
+
+def test_payments_section_appears_for_purchase_data_without_sales_flag(answers):
+    answers.update(
+        {
+            "sells_products": False,
+            "product_types": [],
+            "data_collected": ["purchases"],
+            "services": ["github_pages"],
+        }
+    )
+    markdown = render_markdown(build_policy(answers))
+    assert "## Payments and purchases" in markdown
+    assert "The site takes payments for products or services." in markdown
+
+
+def test_payments_section_appears_for_payment_service(answers):
+    answers.update(
+        {
+            "sells_products": False,
+            "product_types": [],
+            "data_collected": ["server_logs"],
+            "services": ["github_pages", "gumroad"],
+        }
+    )
+    markdown = render_markdown(build_policy(answers))
+    assert "## Payments and purchases" in markdown
+    assert "The site takes payments for products or services." in markdown
+
+
+def test_newsletter_section_mentions_unsubscribe(answers):
+    markdown = render_markdown(build_policy(answers))
+    assert "Every newsletter email includes an unsubscribe link" in markdown
+
+
+def test_children_section_mentions_local_age(answers):
+    markdown = render_markdown(build_policy(answers))
+    assert "or the age set by local law" in markdown
+
+
+def test_every_catalog_option_generates_clean_output():
+    answers = normalize_answers(
+        {
+            "site_name": "Complete Example",
+            "site_url": "https://complete.example",
+            "owner_name": "Alex Example",
+            "entity_type": "llc",
+            "entity_name": "Complete Example, LLC",
+            "contact_email": "privacy@complete.example",
+            "jurisdiction": "Indiana, USA",
+            "effective_date": "2026-11-27",
+            "data_collected": sorted(DATA_TYPES),
+            "services": sorted(SERVICES),
+            "sells_products": True,
+            "product_types": sorted(PRODUCT_TYPES),
+            "children": True,
+            "rights_regions": sorted(RIGHTS_REGIONS),
+            "retention_notes": "Records are reviewed every year.",
+            "custom_notes": "We also publish a printed newsletter.",
+        }
+    )
+    validate_answers(answers)
+    policy = build_policy(answers)
+    markdown = render_markdown(policy)
+    page = render_html(policy)
+    assert "The site sells ." not in markdown
+    assert "None" not in markdown
+    assert "<script" not in page
+    for key in DATA_TYPES:
+        assert DATA_TYPES[key]["label"] in markdown
+    for key in SERVICES:
+        assert SERVICES[key]["label"] in markdown
+    for key in PRODUCT_TYPES:
+        assert PRODUCT_TYPES[key] in markdown
+
+@pytest.mark.parametrize("entity_type", sorted(ENTITY_TYPES))
+def test_every_entity_type_produces_a_valid_policy(entity_type):
+    answers = normalize_answers(
+        {
+            "site_name": "Entity Example",
+            "owner_name": "Alex Example",
+            "entity_type": entity_type,
+            "entity_name": "Example Business, LLC",
+            "contact_email": "privacy@example.com",
+            "data_collected": [],
+            "services": [],
+            "rights_regions": [],
+        }
+    )
+    validate_answers(answers)
+    markdown = render_markdown(build_policy(answers))
+    assert "Entity Example" in markdown
+    assert "not legal advice" in markdown

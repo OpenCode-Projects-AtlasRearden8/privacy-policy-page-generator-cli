@@ -9,6 +9,7 @@ from typing import Any, Dict, List, Tuple
 from privacy_policy_generator.answers import ENTITY_TYPES
 from privacy_policy_generator.catalog import (
     DATA_TYPES,
+    PAYMENT_SERVICES,
     PRODUCT_TYPES,
     RIGHTS_REGIONS,
     SERVICES,
@@ -150,6 +151,13 @@ def _section_use(answers: Dict[str, Any]) -> Section:
                 "is no personal information to use or share."
             )
         )
+    if "newsletter_email" in answers["data_collected"]:
+        blocks.append(
+            _p(
+                "Every newsletter email includes an unsubscribe link, and you "
+                "can ask us to delete your subscriber record at any time."
+            )
+        )
     blocks.append(
         _p(
             "We do not use your information for unrelated purposes without "
@@ -287,12 +295,16 @@ def _section_third_parties(answers: Dict[str, Any]) -> Section:
 
 def _section_payments(answers: Dict[str, Any]) -> Section:
     products = [PRODUCT_TYPES[key] for key in answers["product_types"]]
+    if products:
+        opening = f"The site sells {_join(products)}."
+    else:
+        opening = "The site takes payments for products or services."
     blocks = [
         _p(
-            f"The site sells {_join(products)}. When you buy something, the "
-            "payment provider handles your card details. We receive the order "
-            "information we need to deliver the product and provide support, "
-            "such as your name, email address, and what you bought."
+            f"{opening} When you buy something, the payment provider handles "
+            "your card details. We receive the order information we need to "
+            "deliver the product and provide support, such as your name, "
+            "email address, and what you bought."
         ),
         _p(
             "We keep order records for as long as tax and accounting rules "
@@ -321,8 +333,9 @@ def _section_children(answers: Dict[str, Any]) -> Section:
         blocks = [
             _p(
                 "This site is written for adults and is not directed to "
-                "children under 13. We do not knowingly collect personal "
-                "information from children under 13."
+                "children under 13 (or the age set by local law). We do not "
+                "knowingly collect personal information from children below "
+                "that age."
             ),
             _p(
                 "If you believe a child has sent us personal information, "
@@ -515,7 +528,12 @@ def build_policy(answers: Dict[str, Any]) -> Policy:
         _section_cookies(answers),
         _section_third_parties(answers),
     ]
-    if answers["sells_products"]:
+    payment_services = set(answers["services"]) & PAYMENT_SERVICES
+    if (
+        answers["sells_products"]
+        or "purchases" in answers["data_collected"]
+        or payment_services
+    ):
         sections.append(_section_payments(answers))
     sections.append(_section_children(answers))
     sections.append(_section_retention(answers))

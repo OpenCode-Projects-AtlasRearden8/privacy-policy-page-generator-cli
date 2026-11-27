@@ -42,6 +42,8 @@ We use the information described above to:
 - Deliver your purchase, provide support, and meet tax and accounting duties.
 - Track commissions when you buy through a link.
 
+Every newsletter email includes an unsubscribe link, and you can ask us to delete your subscriber record at any time.
+
 We do not use your information for unrelated purposes without telling you first.
 
 ## Cookies and analytics
@@ -72,7 +74,7 @@ We keep order records for as long as tax and accounting rules require. We do not
 
 ## Children's privacy
 
-This site is written for adults and is not directed to children under 13. We do not knowingly collect personal information from children under 13.
+This site is written for adults and is not directed to children under 13 (or the age set by local law). We do not knowingly collect personal information from children below that age.
 
 If you believe a child has sent us personal information, contact us at privacy@mapleandcircuit.com and we will delete it.
 
