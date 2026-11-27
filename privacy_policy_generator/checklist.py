@@ -43,7 +43,7 @@ def build_checklist(answers: Dict[str, Any]) -> List[ChecklistGroup]:
     for key in answers["services"]:
         service = SERVICES[key]
         services_group.items.append(
-            f"Open your {service['label']} account and confirm the policy's description of {service['purpose']} is still accurate."
+            f"Open your {service['label']} settings and confirm the policy's description of {service['purpose']} is still accurate."
         )
     if services_group.items:
         services_group.items.append(

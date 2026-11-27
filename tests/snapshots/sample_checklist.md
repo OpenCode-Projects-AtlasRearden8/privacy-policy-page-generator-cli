@@ -13,11 +13,11 @@ Use this checklist after you publish the generated privacy policy. It turns the 
 
 ## Check each service
 
-- [ ] Open your GitHub Pages account and confirm the policy's description of website hosting is still accurate.
-- [ ] Open your Buttondown account and confirm the policy's description of email newsletter is still accurate.
-- [ ] Open your Gumroad account and confirm the policy's description of digital product sales is still accurate.
-- [ ] Open your Plausible Analytics account and confirm the policy's description of privacy-friendly website analytics is still accurate.
-- [ ] Open your Amazon Associates account and confirm the policy's description of affiliate links is still accurate.
+- [ ] Open your GitHub Pages settings and confirm the policy's description of website hosting is still accurate.
+- [ ] Open your Buttondown settings and confirm the policy's description of email newsletter is still accurate.
+- [ ] Open your Gumroad settings and confirm the policy's description of digital product sales is still accurate.
+- [ ] Open your Plausible Analytics settings and confirm the policy's description of privacy-friendly website analytics is still accurate.
+- [ ] Open your Amazon Associates settings and confirm the policy's description of affiliate links is still accurate.
 - [ ] Keep each provider's data processing agreement or terms on file where your plan offers one.
 - [ ] Check every provider's privacy policy link is reachable from your site or records.
 
